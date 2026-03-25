@@ -1,0 +1,84 @@
+slam_toolbox:
+  ros__parameters:
+
+    # ==========================
+    # 1. 基础与坐标系设置
+    # ==========================
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    mode: mapping 
+    
+    # 调试与性能
+    debug_logging: false
+    throttle_scans: 1
+    transform_publish_period: 0.02 # 50Hz TF发布
+    map_update_interval: 1.5       #稍微调大一点，减少CPU负担，让地图更新更稳重
+    resolution: 0.05
+    
+    # ==========================
+    # 2. 激光雷达处理 (抗噪关键)
+    # ==========================
+    max_laser_range: 10.0          # 建议：室内5x5m环境，10米足够。太远的数据跳动大，容易产生噪点。
+    minimum_time_interval: 0.5
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.
+    stack_size_to_use: 40000000
+    enable_interactive_mode: true
+
+    # ==========================
+    # 3. 扫描匹配 - 前端 (防撞墙漂移核心)
+    # ==========================
+    use_scan_matching: true
+    use_scan_barycenter: true
+    
+    # 运动过滤：只有移动超过这些值才更新地图。
+    # 适当调大可以过滤掉电机微小震动带来的地图重影。
+    minimum_travel_distance: 0.3   # 原 0.15 -> 0.3m
+    minimum_travel_heading: 0.3    # 原 0.25 -> 0.3rad (~17度)
+
+    # 【关键优化】匹配质量阈值
+    # 如果设得太低(如0.1)，撞墙时里程计在变，算法会强行把墙匹配到错误位置。
+    # 调高它，如果匹配不上，算法会倾向于相信“我没动”或等待更好的数据。
+    link_match_minimum_response_fine: 0.55  # 强烈建议 > 0.5
+    
+    link_scan_maximum_distance: 1.5
+    
+    # 搜索窗口：当里程计打滑时，允许算法在多大范围内搜索真实位置
+    correlation_search_space_dimension: 0.5
+    correlation_search_space_resolution: 0.05
+    correlation_search_space_smear_deviation: 0.1
+
+    # ==========================
+    # 4. 回环检测 - 后端 (修正累积误差)
+    # ==========================
+    do_loop_closing: true
+    loop_search_maximum_distance: 3.0
+    loop_match_minimum_chain_size: 10
+    loop_match_maximum_variance_coarse: 3.0
+    
+    # 【优化】防止错误回环
+    # 提高阈值，确保只有真的回到原点时才闭环，避免把相似的墙角当成同一个。
+    loop_match_minimum_response_coarse: 0.35
+    loop_match_minimum_response_fine: 0.65   # 原 0.45 -> 0.65
+
+    # ==========================
+    # 5. 求解器 (Solver)
+    # ==========================
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_region_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    
+    # 【优化】鲁棒核函数
+    # 使用 HuberLoss 代替 None。这意味着如果某个雷达点极其离谱（比如被人挡住了），
+    # 优化器会降低它的权重，而不是被它带着跑。
+    ceres_loss_function: HuberLoss
+
+    # ==========================
+    # 6. 初始状态
+    # ==========================
+    map_start_pose: [0.0, 0.0, 0.0]
+    map_start_at_dock: true

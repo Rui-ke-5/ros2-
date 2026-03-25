@@ -1,0 +1,946 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot name="robot_car_2" xmlns:xacro="http://ros.org/wiki/xacro">
+  
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.0539687639122331 0 -0.0424879500919516"
+        rpy="0 0 0" />
+      <mass
+        value="0.782383551092935" />
+      <inertia
+        ixx="0.00067868458601389"
+        ixy="1.78539505340227E-19"
+        ixz="0.000146445417133695"
+        iyy="0.00202065675914207"
+        iyz="-1.21249147899384E-20"
+        izz="0.0023890011852546" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="link1">
+    <inertial>
+      <origin
+        xyz="0 -0.000964851787709085 0.00988343900483322"
+        rpy="0 0 0" />
+      <mass
+        value="0.00699514127134331" />
+      <inertia
+        ixx="1.26950338444904E-06"
+        ixy="1.89008841120145E-22"
+        ixz="2.32612107660553E-22"
+        iyy="3.42136466398632E-06"
+        iyz="3.90913844571417E-08"
+        izz="3.02474911053145E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint1"
+    type="continuous">
+    <origin
+      xyz="0 0 0.0025"
+      rpy="-0.097315 0 -1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="link1" />
+    <axis
+      xyz="0 0.097161 -0.99527" />
+      <limit
+      effort="100.0"
+      velocity="1.0" />
+      <dynamics damping="10.0" friction="5.0"/>
+  </joint>
+  <link
+    name="link2">
+    <inertial>
+      <origin
+        xyz="0.000879810376769735 0.0266138225839986 -5.55111512312578E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.00652223450247036" />
+      <inertia
+        ixx="2.8253551918365E-06"
+        ixy="-7.25850939801394E-08"
+        ixz="1.40592013639514E-22"
+        iyy="1.73374496957609E-06"
+        iyz="-1.67262431635306E-22"
+        izz="1.48552273920847E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint2"
+    type="revolute">
+    <origin
+      xyz="0 -0.00252619106944873 0.0258769851157479"
+      rpy="1.5707963267949 -0.0973147198407633 1.5707963267949" />
+    <parent
+      link="link1" />
+    <child
+      link="link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="100.0"
+      velocity="1.0" />
+      <dynamics damping="10.0" friction="5.0"/>
+  </joint>
+  <link
+    name="link3">
+    <inertial>
+      <origin
+        xyz="-0.00219060730414341 0.0265 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00612630574420418" />
+      <inertia
+        ixx="3.97743784832825E-06"
+        ixy="6.95380384324227E-22"
+        ixz="-1.91657335463859E-23"
+        iyy="6.26526136185745E-07"
+        iyz="-7.31053178086417E-23"
+        izz="3.51474299649652E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint3"
+    type="revolute">
+    <origin
+      xyz="0.0025 0.05 0"
+      rpy="0 0 0" />
+    <parent
+      link="link2" />
+    <child
+      link="link3" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-2.63"
+      upper="2.55"
+      effort="100.0"
+      velocity="1.0" />
+      <dynamics damping="10.0" friction="5.0"/>
+  </joint>
+  <link
+    name="link4">
+    <inertial>
+      <origin
+        xyz="3.46944695195361E-18 0.0317165199775953 -1.38777878078145E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.0288578318379996" />
+      <inertia
+        ixx="2.11455470387599E-05"
+        ixy="-1.54170513304279E-21"
+        ixz="-4.43020142862547E-21"
+        iyy="2.04571237786535E-05"
+        iyz="-5.9750659350455E-21"
+        izz="5.72934410093531E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/link4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint4"
+    type="revolute">
+    <origin
+      xyz="0 0.053 0"
+      rpy="0 0 0" />
+    <parent
+      link="link3" />
+    <child
+      link="link4" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.79"
+      upper="1.79"
+      effort="100.0"
+      velocity="1.0" />
+      <dynamics damping="10.0" friction="5.0"/>
+  </joint>
+  <link
+    name="left_gripper">
+    <inertial>
+      <origin
+        xyz="0.0175757575757576 0 -0.00053030303030303"
+        rpy="0 0 0" />
+      <mass
+        value="0.0165" />
+      <inertia
+        ixx="5.89109848484848E-07"
+        ixy="-1.30278656625456E-22"
+        ixz="2.46212121212121E-07"
+        iyy="8.58276515151516E-06"
+        iyz="2.95372505424649E-23"
+        izz="8.61240530303031E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/left_gripper.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/left_gripper.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_left_gripper"
+    type="prismatic">
+    <origin
+      xyz="0 0.0475 -0.0425"
+      rpy="-3.1416 0 1.5708" />
+    <parent
+      link="link4" />
+    <child
+      link="left_gripper" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.03"
+      upper="0.03"
+      effort="50.0"
+      velocity="0.5" />
+      <dynamics damping="10.0" friction="5.0"/>
+  </joint>
+  <link
+    name="right_gripper">
+    <inertial>
+      <origin
+        xyz="0.0175757575757576 3.46944695195361E-18 -0.00053030303030302"
+        rpy="0 0 0" />
+      <mass
+        value="0.0165" />
+      <inertia
+        ixx="5.89109848484848E-07"
+        ixy="-2.1101686753316E-22"
+        ixz="2.46212121212121E-07"
+        iyy="8.58276515151514E-06"
+        iyz="2.45655398116386E-22"
+        izz="8.6124053030303E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/right_gripper.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/right_gripper.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_rignt_gripper"
+    type="prismatic">
+    <origin
+      xyz="0 0.0475 0.0425"
+      rpy="0 0 1.5708" />
+    <parent
+      link="link4" />
+    <child
+      link="right_gripper" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.03"
+      upper="0.03"
+      effort="50.0"
+      velocity="0.5" />
+      <dynamics damping="10.0" friction="5.0"/>
+  </joint>
+  <link
+    name="back_right_wheel">
+    <inertial>
+      <origin
+        xyz="0 6.93889390390723E-18 0.00749999999999998"
+        rpy="0 0 0" />
+      <mass
+        value="0.0356374416641592" />
+      <inertia
+        ixx="7.40590584583309E-06"
+        ixy="-7.54388718648361E-22"
+        ixz="-1.63881051305298E-37"
+        iyy="7.40590584583309E-06"
+        iyz="9.78629717918915E-38"
+        izz="1.34754076292602E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/back_right_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/back_right_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="back_right_joint"
+    type="continuous">
+    <origin
+      xyz="-0.1185 -0.0649999999999999 -0.0605"
+      rpy="-1.5707963267949 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="back_right_wheel" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="back_left_wheel">
+    <inertial>
+      <origin
+        xyz="0 6.93889390390723E-18 -0.0075"
+        rpy="0 0 0" />
+      <mass
+        value="0.0356374416641592" />
+      <inertia
+        ixx="7.40590584583309E-06"
+        ixy="1.2837843106823E-21"
+        ixz="-1.05879118406788E-22"
+        iyy="7.40590584583309E-06"
+        iyz="-2.11758236813575E-22"
+        izz="1.34754076292602E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/back_left_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_car_2/meshes/back_left_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="back_left_joint"
+    type="continuous">
+    <origin
+      xyz="-0.1185 0.065 -0.0605"
+      rpy="-1.5707963267949 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="back_left_wheel" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  
+  <link
+    name="front_wheel">
+    <inertial>
+      <origin
+        xyz="-8.67361737988404E-19 0 -0.0075"
+        rpy="0 0 0" />
+      <mass
+        value="1" />
+      <inertia
+        ixx="7.40590584583309E-06"
+        ixy="-3.07049443379684E-21"
+        ixz="-1.05879118406787E-22"
+        iyy="7.40590584583309E-06"
+        iyz="1.05879118406788E-22"
+        izz="1.34754076292602E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+     <geometry>
+      <sphere radius="0.0275" />
+    </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+       <geometry>
+      <sphere radius="0.0275" />
+    </geometry>
+    </collision>
+  </link>
+  <joint
+    name="front_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.0115 0 -0.0605"
+      rpy="-1.5707963267949 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="front_wheel" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  
+   <link name="imu_link">
+    <visual>
+      <geometry>
+        <box size="0.01 0.01 0.01"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.01 0.01 0.01"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="-0.1 0 0.001"/>
+  </joint>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>1</always_on>
+      <update_rate>100</update_rate>
+      <visualize>true</visualize>
+      <topic>imu</topic> <plugin filename="libignition-gazebo-imu-system.so" name="ignition::gazebo::systems::Imu">
+      </plugin>
+
+      <imu>
+        <angular_velocity>
+          <x>
+            <noise type="gaussian">
+              <mean>0.0</mean>
+              <stddev>2e-4</stddev>
+              <bias_mean>0.0000075</bias_mean>
+              <bias_stddev>0.0000008</bias_stddev>
+            </noise>
+          </x>
+          <y>
+            <noise type="gaussian">
+              <mean>0.0</mean>
+              <stddev>2e-4</stddev>
+              <bias_mean>0.0000075</bias_mean>
+              <bias_stddev>0.0000008</bias_stddev>
+            </noise>
+          </y>
+          <z>
+            <noise type="gaussian">
+              <mean>0.0</mean>
+              <stddev>2e-4</stddev>
+              <bias_mean>0.0000075</bias_mean>
+              <bias_stddev>0.0000008</bias_stddev>
+            </noise>
+          </z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x>
+            <noise type="gaussian">
+              <mean>0.0</mean>
+              <stddev>1.7e-2</stddev>
+              <bias_mean>0.1</bias_mean>
+              <bias_stddev>0.001</bias_stddev>
+            </noise>
+          </x>
+          <y>
+            <noise type="gaussian">
+              <mean>0.0</mean>
+              <stddev>1.7e-2</stddev>
+              <bias_mean>0.1</bias_mean>
+              <bias_stddev>0.001</bias_stddev>
+            </noise>
+          </y>
+          <z>
+            <noise type="gaussian">
+              <mean>0.0</mean>
+              <stddev>1.7e-2</stddev>
+              <bias_mean>0.1</bias_mean>
+              <bias_stddev>0.001</bias_stddev>
+            </noise>
+          </z>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+  </gazebo>
+
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.01 0.01 0.01"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.01 0.01 0.01"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.044 0 -0.0185" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="lidar_link">
+    <visual>
+      <material>
+        <ambient>0.0 0.0 0.0 1</ambient>
+        <diffuse>0.0 0.0 0.0 1</diffuse>
+      </material>
+    </visual>
+    <sensor name="lidar" type="gpu_lidar">
+      <pose>0 0 0 0 0 0</pose>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+      <update_rate>10</update_rate>
+      <topic>scan</topic>
+      <ignition_frame_id>lidar_link</ignition_frame_id>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.15</min>
+          <max>10.0</max>
+        </range>
+      </ray>
+    </sensor>
+  </gazebo>
+  
+<link name="camera_link">
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.01 0.04 0.005"/>
+    </geometry>
+  </visual>
+
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.01 0.04 0.005"/>
+    </geometry>
+  </collision>
+
+  <inertial>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <mass value="0.035"/>
+    <inertia ixx="0.001"  ixy="0"  ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+  </inertial>
+</link>
+
+<joint name="camera_joint" type="fixed">
+  <parent link="base_link"/>
+  <child link="camera_link"/>
+  <origin xyz="0.044 0 -0.029" rpy="0 0 0"/>
+</joint>
+
+<link name="camera_depth_frame"/>
+
+<joint name="camera_depth_joint" type="fixed">
+  <origin xyz="0 0 0" rpy="0 0 0"/>
+  <parent link="camera_link"/>
+  <child link="camera_depth_frame"/>
+</joint>
+
+<gazebo reference="camera_link">
+  <sensor name="depth_camera" type="depth_camera">
+    <update_rate>30.0</update_rate>
+    <always_on>true</always_on>
+    <visualize>true</visualize>
+    
+    <topic>camera</topic> 
+    
+    <ignition_frame_id>camera_depth_frame</ignition_frame_id>
+    
+    <camera>
+      <horizontal_fov>1.047198</horizontal_fov>
+      <image>
+        <width>640</width>
+        <height>480</height>
+        <format>R8G8B8</format>
+      </image>
+      <clip>
+        <near>0.05</near>
+        <far>3.0</far>
+      </clip>
+      </camera>
+    
+    </sensor>
+</gazebo>
+  
+  <gazebo>
+
+    <plugin
+      filename="libignition-gazebo-diff-drive-system.so"
+      name="ignition::gazebo::systems::DiffDrive">
+      <left_joint>back_left_joint</left_joint>
+      <right_joint>back_right_joint</right_joint>
+      <wheel_separation>0.13</wheel_separation>
+      <wheel_radius>0.0275</wheel_radius>
+      <topic>cmd_vel</topic>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>odom</odom_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+      <tf_topic></tf_topic>
+    </plugin>
+
+  </gazebo>
+  
+  <gazebo reference="front_wheel">
+    <mu1>0.001</mu1> <mu2>0.001</mu2> <kp>10000000.0</kp> <kd>1.0</kd>
+  </gazebo>
+  <gazebo reference="back_left_wheel">
+    <mu1>1</mu1> <mu2>0.1</mu2> <kp>10000000.0</kp> <kd>1.0</kd> 
+  </gazebo>
+  <gazebo reference="back_right_wheel">
+    <mu1>1</mu1> <mu2>0.1</mu2> <kp>10000000.0</kp> <kd>1.0</kd> 
+  </gazebo>
+
+  <gazebo reference="base_link">
+    <visual>
+      <material>
+        <ambient>1.0 0.5 0.0 1</ambient>
+        <diffuse>1.0 0.5 0.0 1</diffuse>
+        <specular>0.5 0.5 0.5 1</specular>
+      </material>
+    </visual>
+  </gazebo>
+  
+  <gazebo reference="back_left_wheel">
+    <visual>
+      <material>
+        <ambient>0.1 0.1 0.1 1</ambient>
+        <diffuse>0.1 0.1 0.1 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+      </material>
+    </visual>
+  </gazebo>
+  
+  <gazebo reference="back_right_wheel">
+    <visual>
+      <material>
+        <ambient>0.1 0.1 0.1 1</ambient>
+        <diffuse>0.1 0.1 0.1 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+      </material>
+    </visual>
+  </gazebo>
+  
+  <gazebo reference="front_left_wheel">
+    <visual>
+      <material>
+        <ambient>0.1 0.1 0.1 1</ambient>
+        <diffuse>0.1 0.1 0.1 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+      </material>
+    </visual>
+  </gazebo>
+
+  <gazebo reference="front_right_wheel">
+    <visual>
+      <material>
+        <ambient>0.1 0.1 0.1 1</ambient>
+        <diffuse>0.1 0.1 0.1 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+      </material>
+    </visual>
+  </gazebo>
+  
+  <gazebo reference="link1">
+    <visual>
+      <material>
+        <ambient>0.7 0.7 0.7 1</ambient>
+        <diffuse>0.7 0.7 0.7 1</diffuse>
+        <specular>0.9 0.9 0.9 1</specular>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="link2">
+    <visual>
+      <material>
+        <ambient>0.7 0.7 0.7 1</ambient>
+        <diffuse>0.7 0.7 0.7 1</diffuse>
+        <specular>0.9 0.9 0.9 1</specular>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="link3">
+    <visual>
+      <material>
+        <ambient>0.7 0.7 0.7 1</ambient>
+        <diffuse>0.7 0.7 0.7 1</diffuse>
+        <specular>0.9 0.9 0.9 1</specular>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="link4">
+    <visual>
+      <material>
+        <ambient>0.7 0.7 0.7 1</ambient>
+        <diffuse>0.7 0.7 0.7 1</diffuse>
+        <specular>0.9 0.9 0.9 1</specular>
+      </material>
+    </visual>
+  </gazebo>
+  
+  <gazebo reference="left_gripper">
+    <visual>
+      <material>
+        <ambient>0.6 0.0 0.8 1</ambient>
+        <diffuse>0.6 0.0 0.8 1</diffuse>
+        <specular>0.6 0.6 0.6 1</specular>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="right_gripper">
+    <visual>
+      <material>
+        <ambient>0.6 0.0 0.8 1</ambient>
+        <diffuse>0.6 0.0 0.8 1</diffuse>
+        <specular>0.6 0.6 0.6 1</specular>
+      </material>
+    </visual>
+  </gazebo>
+
+  <ros2_control name="IgnitionSystem" type="system">
+    <hardware>
+      <plugin>ign_ros2_control/IgnitionSystem</plugin>
+    </hardware>
+    
+    <joint name="joint1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint3">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint4">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint_left_gripper">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint_rignt_gripper">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="libign_ros2_control-system.so" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+      <parameters>$(find robot_car_2)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+</robot>

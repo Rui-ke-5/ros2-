@@ -1,0 +1,12 @@
+image: circle_map.pgm
+mode: trinary
+resolution: 0.05
+origin: [-4.83, -4.7, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.25
+
+inflation_layer:
+  plugin: "nav2_costmap_2d::InflationLayer"
+  inflation_radius: 0.3      # 膨胀半径：这就是“保护圈”的大小
+  cost_scaling_factor: 5.0   # 代价因子：控制这个圈的“警告级别”衰减速度

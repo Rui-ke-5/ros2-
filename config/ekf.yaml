@@ -1,0 +1,44 @@
+### ekf config file ###
+ekf_filter_node:
+    ros__parameters:
+        frequency: 30.0
+        sensor_timeout: 0.1
+        two_d_mode: false  # 修改：小车是2D平面的，设为true
+        transform_time_offset: 0.0
+        transform_timeout: 0.0
+        print_diagnostics: true
+        debug: false
+        publish_tf: true  # 关键：由EKF来发布 odom -> base_link 的变换
+        publish_acceleration: false
+
+        map_frame: map
+        odom_frame: odom
+        base_link_frame: base_link
+        world_frame: odom
+
+        # 轮式里程计配置
+        odom0: /odom  # 修改：与 bridge 中的话题一致
+        # 配置格式: [x, y, z, roll, pitch, yaw, vx, vy, vz, vroll, vpitch, vyaw, ax, ay, az]
+        # 这里使用速度(vx, vy)和角速度(vyaw)进行融合，这是标准做法
+        odom0_config: [false, false, false,
+                       false, false, false,
+                       true,  true,  false,
+                       false, false, true,
+                       false, false, false]
+        odom0_queue_size: 10
+        odom0_differential: false
+        odom0_relative: false
+
+        # IMU 配置
+        imu0: /imu   # 修改：与 bridge 中的话题一致
+        # 这里启用了 Yaw (索引5) 和 Yaw角速度 (索引11)
+        # 注意：如果 IMU 安装有旋转，通过 imu0_remove_gravitational_acceleration 处理
+        imu0_config: [false, false, false,
+                      true, true, true,
+                      false, false, false,
+                      true, true, true,
+                      true, true, true]
+        imu0_differential: false
+        imu0_relative: true # 建议：IMU通常使用相对方向
+        imu0_queue_size: 10
+        imu0_remove_gravitational_acceleration: true
